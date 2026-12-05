@@ -4,6 +4,10 @@ The gateway connects a customer-owned machine to Workforcio using outbound HTTPS
 
 This repository holds the gateway's source (`src/`), the installers that set it up (`install/install.sh` for Linux and macOS, `install/install.ps1` for Windows) and the protocol it uses to talk to Workforcio (`docs/connector-protocol.md`), so you can read what will run on your machine before you install it.
 
+## Get started
+
+You need a Workforcio account to connect a machine. [Sign up at workforcio.com](https://workforcio.com/sign-up?utm_source=github&utm_medium=readme&utm_campaign=workforcio-gateway); the Free plan connects one agent on one machine. Then follow the installation steps below.
+
 ## Customer installation
 
 Create a gateway in the Workforcio app, choose the operating system and adapter, then run the generated one-time command. The installer:
