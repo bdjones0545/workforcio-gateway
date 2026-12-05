@@ -1,0 +1,9 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createGenericCliAdapter } from '../src/generic-cli-adapter.mjs';
+
+const config={type:'generic-cli',executable:'/usr/bin/agent',agents:[{id:'researcher',name:'Researcher',role:'Research',args:['run','--profile','{agentId}','--prompt','{message}']}]};
+test('reports only explicitly configured agents',async()=>{const adapter=createGenericCliAdapter(config,{run:async()=>({stdout:''})});assert.deepEqual(await adapter.agents(),[{id:'researcher',name:'Researcher',role:'Research',status:'online'}])});
+test('invokes a configured executable without a shell',async()=>{let invocation;const adapter=createGenericCliAdapter(config,{run:async(file,args,options)=>{invocation={file,args,options};return{stdout:'Complete'}}});assert.deepEqual(await adapter.execute({kind:'message',agentId:'researcher',payload:{message:'Check build'}}),{reply:'Complete',attachmentPaths:[]});assert.equal(invocation.file,'/usr/bin/agent');assert.deepEqual(invocation.args,['run','--profile','researcher','--prompt','Check build']);assert.equal(invocation.options.shell,undefined)});
+test('forwards buffered output as a response delta fallback',async()=>{const deltas=[];const adapter=createGenericCliAdapter(config,{run:async()=>({stdout:'Partial answer'})});await adapter.execute({kind:'message',agentId:'researcher',payload:{message:'Check build'}},{onResponseDelta:value=>deltas.push(value)});assert.deepEqual(deltas,['Partial answer'])});
+test('rejects unknown agents and command kinds',async()=>{const adapter=createGenericCliAdapter(config,{run:async()=>({stdout:''})});await assert.rejects(adapter.execute({kind:'message',agentId:'unknown',payload:{message:'No'}}),error=>error.code==='AGENT_NOT_CONFIGURED');await assert.rejects(adapter.execute({kind:'shell',agentId:'researcher',payload:{message:'No'}}),error=>error.code==='UNSUPPORTED_COMMAND')});

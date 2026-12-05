@@ -1,0 +1,21 @@
+[Unit]
+Description=Workforcio VM Connector
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=workforce-connector
+Group=workforce-connector
+ExecStart=/usr/bin/node /opt/workforce-connector/src/cli.mjs run --config /etc/workforce-connector/config.json
+LoadCredentialEncrypted=workforce-token:/etc/workforce-connector/token.cred
+Environment=WORKFORCE_CONNECTOR_TOKEN_FILE=/run/credentials/workforce-connector.service/workforce-token
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

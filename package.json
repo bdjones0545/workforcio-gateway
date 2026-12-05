@@ -1,0 +1,1 @@
+{"name":"@workforcio/gateway","version":"0.16.0","description":"Connects your machine's AI agents to Workforcio over outbound HTTPS","license":"Apache-2.0","private":true,"type":"module","engines":{"node":">=20"},"bin":{"workforcio-gateway":"./src/cli.mjs"},"scripts":{"test":"node --test test/*.test.mjs"}}

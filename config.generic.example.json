@@ -1,0 +1,15 @@
+{
+  "baseUrl": "https://workforce-command-production.vercel.app",
+  "tokenFile": "/etc/workforcio-gateway/token",
+  "adapter": {
+    "type": "generic-cli",
+    "executable": "/usr/local/bin/my-agent-cli",
+    "timeoutMs": 600000,
+    "agents": [
+      { "id": "assistant", "name": "Assistant", "role": "General agent", "args": ["run", "--agent", "{agentId}", "--message", "{message}"] }
+    ]
+  },
+  "heartbeatMs": 30000,
+  "pollMs": 2000,
+  "maxConcurrent": 4
+}

@@ -1,0 +1,1 @@
+{"baseUrl":"https://workforce-command-production.vercel.app","tokenFile":"/etc/workforcio-gateway/token","adapter":{"type":"openclaw","executable":"/usr/local/bin/openclaw"},"heartbeatMs":30000,"pollMs":2000,"maxConcurrent":4}
