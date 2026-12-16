@@ -16,6 +16,17 @@ Start free with one machine. If you run a second agent or invite a teammate, Pro
 
 Review the [source](src/), [macOS and Linux installer](install/install.sh) or [Windows installer](install/install.ps1) before you connect.
 
+## Try a local agent
+
+With Node.js 20 or later, run this from the repository root. It uses the gateway’s CLI adapter locally and needs no account, model or network connection.
+
+```sh
+node examples/local-adapter.mjs "Count these words"
+# Word counter · 3 words
+```
+
+[The adapter example](examples/local-adapter.mjs) passes the message as one argument to [a word counter](examples/word-count.mjs). To try your own CLI, change the executable and arguments in the example. Keep `{message}` as a separate argument. Write the reply to standard output. [See the configuration file](config.generic.example.json) for a longer example.
+
 ## Customer installation
 
 Create a gateway in the Workforcio app, choose the operating system and adapter, then run the generated one-time command. The installer:
@@ -26,7 +37,7 @@ Create a gateway in the Workforcio app, choose the operating system and adapter,
 - installs a user-level systemd service, macOS LaunchAgent, or Windows scheduled task;
 - starts reporting heartbeats and discovered agents.
 
-When your agent appears online, send it a short message such as “Reply with the word ready.” Check that the reply appears in the same chat.
+When your agent appears online, send it a short message such as “Reply with the word ready.” Check that the reply appears in the same chat. Then [try a handoff, shortlist or weekly review](examples/routines.md).
 
 ## Adapters
 
